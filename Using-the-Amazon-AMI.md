@@ -1,8 +1,8 @@
-Developers interested in contributing to the CIViC codebase will need to set up an environment for examining the effect of any changes made to the code. This guide details covers getting started on development quickly, from setting up your AWS development environment to submitting your code through GitHub.
+Developers interested in contributing to the DGIdb codebase will need to set up an environment for examining the effect of any changes made to the code. This guide details covers getting started on development quickly, from setting up your AWS development environment to submitting your code through GitHub.
 
 ## Set up development environment
 ### Boot up and connect to an AWS instance
-#### Creating a new AWS instance from the CIViC AMI
+#### Creating a new AWS instance from the DGIdb AMI
 1. Log into the AWS [EC2 management console](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2)
 2. Navigate to the us-west-2 (Oregon) subdomain
 3. Navigate to Images->AMIs and search 'Public images' for the 'dgidb-dev_\<DATE>' AMI (currently `ami-e821ba88`)
@@ -13,7 +13,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 
    Type|Tag|Security Group  
    ---|---|---  
-   t2.micro|Name=civic_[username]|See **Security** table  
+   t2.micro|Name=dgidb_[username]|See **Security** table  
    **Security**
 
    Type | Protocol | Port Range | Source
@@ -25,7 +25,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 
 #### Log into your AWS EC2 instance
 1. Navigate to the [`instances` page](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:sort=tag:Name) on the EC2 management console
-2. Locate the instance with the name tag designated in step 5 [above](#creating-a-new-aws-instance-from-the-civic-ami)
+2. Locate the instance with the name tag designated in step 5 [above](#creating-a-new-aws-instance-from-the-dgidb-ami)
 3. Check if the instance state is `running`
  * If the state is `stopped`, right-click on the instance and select `Instance State -> Start`
  * Move on to step 4 once the instance state is `running`
@@ -37,7 +37,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
    attribute | value
    ---|---
    username|ubuntu
-   ssh key|private key from step 6 [above](#creating-a-new-aws-instance-from-the-civic-ami)
+   ssh key|private key from step 6 [above](#creating-a-new-aws-instance-from-the-dgidb-ami)
    ip address|`Public IP` from step 4 of this section
 
    Using the GNU ssh utility, the command would look like this:  
@@ -51,7 +51,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 screen -S dgidb
 ```
 
-2. Change to the `civic-server` directory, update the server, and launch it
+2. Change to the `dgi-db` directory, update the server, and launch it
 ```
 cd dgi-db
 git pull origin master
@@ -71,7 +71,7 @@ rails s -b 0.0.0.0
 
 ### Contributing code
 #### Configuring git and GitHub forks
-1. Fork the civic-server (https://github.com/genome/civic-server) and civic-client (https://github.com/genome/civic-client) GitHub repositories (see [how to fork a GitHub repository](https://help.github.com/articles/fork-a-repo/))
+1. Fork the DGIdb (https://github.com/griffithlab/dgi-db) GitHub repository (see [how to fork a GitHub repository](https://help.github.com/articles/fork-a-repo/))
 2. In your [ssh session](#log-into-your-aws-ec2-instance), configure git to use your credentials:
 
 ```
