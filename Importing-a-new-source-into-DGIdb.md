@@ -2,7 +2,7 @@
 
 Importing a new source into DGIdb consists of two main parts: acquiring of the data in a usable format and writing an importer to tell DGIdb about the data. Acquisition of the data can be done in various ways including manual curation or web scraping that produces a TSV file.
 
-Once you have a data file, you can begin writing an importer for the inclusion of the data into DGIdb. For a given source, there are two Ruby scripts that need to be written. Examples of these scripts can be found in the DGIdb repo under `lib/genome/importers/<source_name>`. The first script, named as `<source_name>_row.rb`, describes the row structure of your data file. The second script, usually named as `<source>_tsv_importer.rb` will specify how your data should be included with DGIdb's data structures. Now we walk through how to write the `*row.rb` script. 
+Once you have a data file, you can begin writing an importer for the inclusion of the data into DGIdb. For a given source, there are two Ruby scripts that need to be written. Examples of these scripts can be found in the DGIdb repo under `lib/genome/importers/<source_name>`. The first script, named as `<source_name>_row.rb`, describes the row structure of your data file. The second script, usually named as `<source>_tsv_importer.rb` will specify how your data should be included with DGIdb's data structures. Now we will walk through how to write the `*row.rb` script. 
 
 ## Defining your row structure within the `<source>_row.rb` script
 
