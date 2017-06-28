@@ -2,9 +2,9 @@
 
 Importing a new source into DGIdb consists of two main parts: acquiring of the data in a usable format and writing an importer to tell DGIdb about the data. Acquisition of the data can be done in various ways including manual curation or web scraping that produces a TSV file.
 
-Once you have a data file, you can begin writing an importer for the inclusion of the data into DGIdb. For a given source, there are two Ruby scripts that need to be written. Examples of these scripts can be found in the DGIdb repo under `lib/genome/importers/<source_name>`. The first script, named as `<source_name>_row.rb`, describes the row structure of your data file. The second script, usually named as `<source>_tsv_importer.rb` will specify how your data should be included with DGIdb's data structures. Now we will walk through how to write the `*row.rb` script. 
+Once you have a data file, you can begin writing an importer for the inclusion of the data into DGIdb. For a given source, there are two Ruby scripts that need to be written. Examples of these scripts can be found in the DGIdb repo under `lib/genome/importers/<source_name>`. The first script, named as `<source_name>_row.rb`, describes the row structure of your data file. The second script, usually named as `<source_name>_tsv_importer.rb` will specify how your data should be included with DGIdb's data structures. Now we will walk through how to write the `*row.rb` script. 
 
-## Defining your row structure within the `<source>_row.rb` script
+## Defining your row structure within the `<source_name>_row.rb` script
 
 
 An example of this first script for the TALC resource (`TALC_row.rb`) is given below.
@@ -33,7 +33,7 @@ Every importer will begin with `require 'genome/importers/delimited_row'` which 
 
     module Genome
      module Importers
-      module <Source_name>
+      module <source_name>
 
 Next, one will create a class with attributes that correspond to the headers of your data file. So if our data file has the headers as follows (with spaces in the place of tabs): 
 
@@ -56,7 +56,7 @@ In general, the "attribute" method will take a value from a column and strip lea
 
 After the creation of this class, the last thing to write for this script are end statements for each of the modules as seen in the last three lines of the full example above. 
 
-It is important to note that both drug names and  gene symbols (especially Entrez gene symbols) should be capitalized. I'd recommend that you put this as a custom parser lambda on your `<Source_name>_Row` class, as in the case of the `interaction_type` but with `upcase` instead of `downcase`. This will allow for the groupers to work properly.
+It is important to note that both drug names and  gene symbols (especially Entrez gene symbols) should be capitalized. I'd recommend that you put this as a custom parser lambda on your `<source_name>_Row` class, as in the case of the `interaction_type` but with `upcase` instead of `downcase`. This will allow for the groupers to work properly.
 
 ## Telling DGIdb how to import your source with `<source_name>_tsv_importer.rb`
 
