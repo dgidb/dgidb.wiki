@@ -5,7 +5,7 @@ Developers interested in contributing to the DGIdb codebase will need to set up 
 #### Creating a new AWS instance from the DGIdb AMI
 1. Log into the AWS [EC2 management console](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2)
 2. Navigate to the us-west-2 (Oregon) subdomain
-3. Navigate to Images->AMIs and search 'Public images' for the 'dgidb-dev_\<DATE>' AMI (currently `ami-e821ba88`)
+3. Navigate to Images->AMIs and search 'Public images' for the 'dgidb-dev_\<DATE>' AMI (currently `ami-f2ca2c8a`)
 4. Right-click on the dgidb-dev_\<DATE> AMI and select 'Launch'
 5. The recommended configuration follows, with unmentioned attributes left at defaults:  
 
